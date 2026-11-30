@@ -15,7 +15,8 @@ PARAM <- list(
   value_color = "#111111",
   axis_color = "#222222",
   legend_x = 0.985,
-  legend_y = 0.075,
+  legend_y = 0.115,
+  legend_row_gap_mm = 1.3,
   label_nudge = 130,
   x_limit_max = 13000,
   x_breaks = c(0, 5000, 10000),
@@ -110,7 +111,7 @@ p <- ggplot(d, aes(x = gene_count, y = y, fill = category)) +
     ),
     axis.text.y = element_text(
       colour = PARAM$axis_color, size = PARAM$axis_text_size,
-      face = "plain", margin = margin(r = 6)
+      face = "bold", margin = margin(r = 6)
     ),
     axis.title = element_blank(),
     legend.justification = c(1, 0),
@@ -122,7 +123,7 @@ p <- ggplot(d, aes(x = gene_count, y = y, fill = category)) +
     legend.key = element_blank(),
     legend.key.width = grid::unit(4.5, "mm"),
     legend.key.height = grid::unit(3.3, "mm"),
-    legend.spacing.y = grid::unit(0.8, "mm"),
+    legend.spacing.y = grid::unit(PARAM$legend_row_gap_mm, "mm"),
     legend.margin = margin(0, 0, 0, 0),
     plot.margin = margin(4, 5, 4, 4, "mm")
   )
@@ -130,9 +131,11 @@ p <- ggplot(d, aes(x = gene_count, y = y, fill = category)) +
 if (packageVersion("ggplot2") >= "3.5.0") {
   p <- p + theme(legend.position = "inside",
                  legend.position.inside = c(PARAM$legend_x, PARAM$legend_y),
-                 legend.justification.inside = c(1, 0))
+                 legend.justification.inside = c(1, 0),
+                 legend.key.spacing.y = grid::unit(PARAM$legend_row_gap_mm, "mm"))
 } else {
-  p <- p + theme(legend.position = c(PARAM$legend_x, PARAM$legend_y))
+  p <- p + theme(legend.position = c(PARAM$legend_x, PARAM$legend_y),
+                 legend.key.height = grid::unit(4.8, "mm"))
 }
 
 stem <- file.path(outdir, PARAM$output_prefix)
